@@ -5,7 +5,7 @@
 #include "packs/rigComponent/src/rigComponent.h"
 #include "packs/rigFontComponent/src/rigFontComponent.h"
 #include "packs/rigProject/src/rigProject.h"
-#include "CFontFace.h"
+#include "CFontFaceSource.h"
 #include "CFontGlyph.h"
 #include "CName.h"
 #include "FontFind.h"
@@ -33,7 +33,7 @@ void ShapeApp::setup() {
 		return;
 	}
 	auto face = ecs->createEntity("LiveFace Regular");
-	rigkit::ecs::CFontFace facePod;
+	rigkit::ecs::CFontFaceSource facePod;
 	facePod.family = "LiveFace";
 	ecs->addComponent(face, facePod);
 
