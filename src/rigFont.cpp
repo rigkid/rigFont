@@ -3,8 +3,8 @@
 #include "core/RigKitEngine.h"
 #include "core/pack/MPack.h"
 #include "core/pack/PackRegistry.h"
+#include "ecs/MEcs.h"
 #include "FontSerializers.h"
-#include "rigProject.h"
 
 #include <spdlog/spdlog.h>
 
@@ -19,15 +19,10 @@ bool rigFont::init() {
 
 void rigFont::setup() {
 	auto* engine = getEngine();
-	if (engine) {
-		if (auto* packs = engine->getPackManager()) {
-			if (auto doc = std::dynamic_pointer_cast<rigProject>(packs->getPack("rigProject"))) {
-				font::registerProjectSerializers(doc->serializer().registry());
-				spdlog::info("[rigFont] registered font codecs on rigProject");
-			} else {
-				spdlog::warn("[rigFont] rigProject not loaded - font .rig codecs skipped");
-			}
-		}
+	auto* ecs = engine ? engine->getECSManager() : nullptr;
+	if (ecs) {
+		font::registerProjectSerializers(ecs->serializers());
+		spdlog::info("[rigFont] registered font codecs");
 	}
 	spdlog::info("[rigFont] setup (shape / reconstruct)");
 }

@@ -3,7 +3,7 @@
 /**
  * @file
  * @brief Register `rig.font.*` codecs on a document serializer registry.
- * @details Call from rigFont::setup when rigProject is loaded.
+ * @details Call from rigFont::setup with `ecs->serializers()`.
  */
 
 namespace rigkit {

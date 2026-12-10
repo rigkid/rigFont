@@ -1,7 +1,7 @@
 #include "FontSerializers.h"
 
 #include "core/TypeJson.h"
-#include "AddSerializer.h"
+#include "ecs/AddSerializer.h"
 #include "CFontAnchor.h"
 #include "CFontAvar.h"
 #include "CFontAxis.h"
