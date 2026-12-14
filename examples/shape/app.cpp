@@ -14,7 +14,9 @@
 
 #include <spdlog/spdlog.h>
 
-ShapeApp::ShapeApp() { settings().appName = "shape"; }
+ShapeApp::ShapeApp() {
+	settings().appName = "shape";
+}
 
 void ShapeApp::setup() {
 	auto* packs = m_engine->getPackManager();
