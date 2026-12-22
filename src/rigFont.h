@@ -5,7 +5,7 @@
 namespace rigkit {
 
 /**
- * @brief Shape / reconstruct over `rig.font.*` source PODs. Code only.
+ * @brief Shape / reconstruct over @c rig.font\.* source PODs. Code only.
  */
 class rigFont : public IPack {
   public:

@@ -2,7 +2,7 @@
 
 /**
  * @file
- * @brief Register `rig.font.*` codecs on a document serializer registry.
+ * @brief Register @c rig.font\.* codecs on a document serializer registry.
  * @details Call from rigFont::setup with `ecs->serializers()`.
  */
 
